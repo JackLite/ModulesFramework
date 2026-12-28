@@ -102,7 +102,7 @@ namespace ModulesFramework.Data
         {
             return World.RemoveWhere(Id, filter);
         }
-        
+
         /// <summary>
         ///     Remove multiple component by predicate. Use it to avoid closure allocations 
         ///     Returns count of removed components
@@ -176,8 +176,8 @@ namespace ModulesFramework.Data
 
         internal string GetCustomIdInternal()
         {
-            if (string.IsNullOrWhiteSpace(_customId))
-                return Id.ToString(CultureInfo.InvariantCulture);
+            if (_customId == null)
+                _customId = Id.ToString(CultureInfo.InvariantCulture);
 
             return _customId;
         }
@@ -199,12 +199,12 @@ namespace ModulesFramework.Data
         {
             return HashCode.Combine(generation, Id, World, _customId);
         }
-        
+
         public override bool Equals(object? obj)
         {
             if (obj is Entity other)
                 return other == this;
-            
+
             return false;
         }
 
