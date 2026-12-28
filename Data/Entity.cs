@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using ModulesFramework.Data.Enumerators;
+using ModulesFramework.Data.Utils;
 
 namespace ModulesFramework.Data
 {
@@ -177,7 +178,7 @@ namespace ModulesFramework.Data
         internal string GetCustomIdInternal()
         {
             if (_customId == null)
-                _customId = Id.ToString(CultureInfo.InvariantCulture);
+                _customId = EntityCustomIdCache.GetDefaultCustomId(Id);
 
             return _customId;
         }
